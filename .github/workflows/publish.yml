@@ -41,8 +41,8 @@ jobs:
             cibw_archs_macos: x86_64
             cibw_archs_windows: auto64
             macos_deployment_target: 15.0
-          - label: macos-14-arm64
-            runner: macos-14
+          - label: macos-15-arm64
+            runner: macos-15
             cibw_build: "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-*"
             cibw_archs_linux: auto64
             cibw_archs_macos: arm64
