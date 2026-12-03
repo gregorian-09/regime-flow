@@ -84,16 +84,17 @@ regimeflow-backtest \
 The directory contains:
 
 - `manifest.json`: schema version, experiment ID, creation time, strategy, RegimeFlow version,
-  Git commit/dirty state, runtime environment, source config SHA-256, local CSV input
+  Git commit/dirty state, runtime environment, source config SHA-256, local file input
   fingerprints, and artifact checksums
 - `resolved-config.json`: the backtest configuration snapshot
 - `report.json`, `report.csv`, and `metrics.json`
 - `equity.csv` and `trades.csv`
 - `integrity.sha256`: checksums for the manifest and generated artifacts
 
-Secret-like config keys (such as passwords, tokens, API keys, and credentials) have their
-values replaced with `[REDACTED]` in the config snapshot and JSON report. The original config
-is represented by its SHA-256 fingerprint and is not copied into the bundle.
+Secret-like config keys and known secret values are redacted across generated JSON, CSV, report,
+and manifest text. Common inline credentials in URLs, authorization headers, and `key=value`
+strings are masked. The original config is represented by its SHA-256 fingerprint and is not
+copied into the bundle.
 
 Verify the bundle after copying or archiving it:
 
@@ -103,10 +104,13 @@ regimeflow-experiment verify runs/moving-average-2026-12-03 --inputs
 
 Verification exits with `0` when the manifest and artifacts match their recorded checksums,
 and `1` when a file is missing, changed, malformed, or untracked. Add `--inputs` to also
-re-hash the original local source files. Dataset fingerprints currently support `csv` and
-`tick_csv`; other data-source types are marked unsupported. Input file paths are absolute and
-the verifier reads those paths, so use `--inputs` only with a trusted bundle. The checksums
-detect changes; they are not a signed authenticity claim.
+re-hash original local source files. Fingerprints cover `csv`, `tick_csv`, `mmap`, `mmap_ticks`,
+and `mmap_books` files. Memory sources are recorded as having no external files. Remote, database,
+and plugin sources carry a sanitized configuration fingerprint but their content is marked
+unverifiable; `--inputs` therefore reports an issue for these sources. Input file paths are
+absolute and the verifier reads those paths, so use `--inputs` only with a trusted bundle. The
+verifier cannot reopen a path that was redacted because it contained credential-like text. The
+checksums detect changes; they are not a signed authenticity claim.
 
 ## Strategy Parameters
 

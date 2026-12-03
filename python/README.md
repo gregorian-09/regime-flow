@@ -167,7 +167,7 @@ print(bundle)
 ```
 
 The bundle contains a sanitized config snapshot, report JSON/CSV, metrics, equity and
-trade CSVs, provenance metadata, input fingerprints for local CSV sources, and SHA-256
+trade CSVs, provenance metadata, input fingerprints for supported local sources, and SHA-256
 checksums. Verify bundle files with `regimeflow-experiment verify runs/moving-average-2026-12-03`
 and re-check original data with `regimeflow-experiment verify runs/moving-average-2026-12-03 --inputs`.
 The output directory must not already exist. Secret-like config fields are replaced with `[REDACTED]`.

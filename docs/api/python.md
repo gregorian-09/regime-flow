@@ -348,17 +348,21 @@ Exports:
   write a bundle and return its path as a `pathlib.Path`. `config` is a `BacktestConfig`;
   `results` must provide `report_json()`, `report_csv()`, `performance_summary()`,
   `equity_curve()`, and `trades()`. Optional `data_fingerprints` lets callers pass an input
-  snapshot captured before the backtest; otherwise, local CSV inputs are fingerprinted while
-  writing the bundle.
-- `fingerprint_data_inputs(config)`: capture file hashes for configured local `csv` and
-  `tick_csv` inputs. The high-level session and CLI flows call this before execution.
+  snapshot captured before the backtest; otherwise, configured local inputs are fingerprinted
+  while writing the bundle. Secret-like fields and known secret values are scrubbed from all
+  generated text artifacts.
+- `fingerprint_data_inputs(config)`: capture file hashes for local `csv`, `tick_csv`, `mmap`,
+  `mmap_ticks`, and `mmap_books` inputs. The high-level session and CLI flows call this before
+  execution. Memory sources are recorded as having no external files; remote, database, and
+  plugin sources include a sanitized source-configuration hash and are marked `unverifiable`.
 - `verify_experiment_bundle(bundle_dir, *, verify_inputs=False)`: return an empty list for a
   valid bundle, or a list of integrity problems. Set `verify_inputs=True` to hash the local
   source files at the absolute paths recorded in the manifest.
 
-Non-CSV data sources are marked unsupported in the dataset metadata. Input paths are stored as
-absolute paths, which can reveal local filesystem locations. Input verification reads the paths
-recorded in the bundle, so only enable it for bundles whose manifests you trust.
+Input paths are stored as absolute paths, which can reveal local filesystem locations. Input
+verification reads the paths recorded in the bundle, so only enable it for bundles whose
+manifests you trust. Credential-like source paths are redacted and cannot be reopened.
+`verify_inputs=True` reports incomplete and unverifiable fingerprints.
 
 The module is also available as `rf.experiment`. `regimeflow-backtest --experiment-output`
 uses the same bundle writer, and `regimeflow-experiment verify <directory>` is its CLI verifier.
