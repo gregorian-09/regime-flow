@@ -92,9 +92,9 @@ The directory contains:
 - `integrity.sha256`: checksums for the manifest and generated artifacts
 
 Secret-like config keys and known secret values are redacted across generated JSON, CSV, report,
-and manifest text. Common inline credentials in URLs, authorization headers, and `key=value`
-strings are masked. The original config is represented by its SHA-256 fingerprint and is not
-copied into the bundle.
+and manifest text, including JSON-escaped and CSV-escaped forms. Common inline credentials in
+URLs, authorization headers, and `key=value` strings are masked. The original config is
+represented by its SHA-256 fingerprint and is not copied into the bundle.
 
 Verify the bundle after copying or archiving it:
 

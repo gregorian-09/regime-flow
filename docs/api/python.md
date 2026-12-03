@@ -350,7 +350,7 @@ Exports:
   `equity_curve()`, and `trades()`. Optional `data_fingerprints` lets callers pass an input
   snapshot captured before the backtest; otherwise, configured local inputs are fingerprinted
   while writing the bundle. Secret-like fields and known secret values are scrubbed from all
-  generated text artifacts.
+  generated text artifacts, including serializer-escaped JSON and CSV values.
 - `fingerprint_data_inputs(config)`: capture file hashes for local `csv`, `tick_csv`, `mmap`,
   `mmap_ticks`, and `mmap_books` inputs. The high-level session and CLI flows call this before
   execution. Memory sources are recorded as having no external files; remote, database, and

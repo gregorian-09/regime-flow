@@ -64,10 +64,10 @@ for capturing an input snapshot before a direct engine run and accepts that snap
 
 Secret-like keys are redacted recursively in every generated text artifact, including JSON,
 CSV, reports, and the manifest. Known nontrivial secret values are also scrubbed wherever they
-recur; common inline credential forms such as URL user-info, authorization headers, and
-`token=value` are masked. The original YAML file is not copied; its SHA-256 fingerprint is
-recorded when available. Redaction protects bundle contents, while the source-config and input
-hashes still identify the captured configuration and data.
+recur, including JSON-escaped and CSV-escaped forms; common inline credential forms such as URL
+user-info, authorization headers, and `token=value` are masked. The original YAML file is not
+copied; its SHA-256 fingerprint is recorded when available. Redaction protects bundle contents,
+while the source-config and input hashes still identify the captured configuration and data.
 
 Input verification hashes each local file at its recorded absolute path, which can reveal local
 filesystem locations; only use `--inputs` with trusted manifests. Remote, database, and plugin
