@@ -45,6 +45,9 @@ def _write_dataframe(path: str, df: Any) -> None:
 def run_backtest(args: argparse.Namespace) -> int:
     cfg = rf.BacktestConfig.from_yaml(args.config)
     _apply_strategy_params(cfg, args.strategy_params)
+    data_fingerprints = (
+        rf.experiment.fingerprint_data_inputs(cfg) if args.experiment_output else None
+    )
 
     engine = rf.BacktestEngine(cfg)
     if ":" in args.strategy:
@@ -69,6 +72,7 @@ def run_backtest(args: argparse.Namespace) -> int:
             args.strategy,
             args.experiment_output,
             source_config=args.config,
+            data_fingerprints=data_fingerprints,
         )
         print(f"Experiment bundle written to {bundle_path}")
 

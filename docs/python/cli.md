@@ -84,7 +84,8 @@ regimeflow-backtest \
 The directory contains:
 
 - `manifest.json`: schema version, experiment ID, creation time, strategy, RegimeFlow version,
-  Git commit/dirty state, runtime environment, source config SHA-256, and artifact checksums
+  Git commit/dirty state, runtime environment, source config SHA-256, local CSV input
+  fingerprints, and artifact checksums
 - `resolved-config.json`: the backtest configuration snapshot
 - `report.json`, `report.csv`, and `metrics.json`
 - `equity.csv` and `trades.csv`
@@ -97,12 +98,15 @@ is represented by its SHA-256 fingerprint and is not copied into the bundle.
 Verify the bundle after copying or archiving it:
 
 ```bash
-regimeflow-experiment verify runs/moving-average-2026-12-03
+regimeflow-experiment verify runs/moving-average-2026-12-03 --inputs
 ```
 
 Verification exits with `0` when the manifest and artifacts match their recorded checksums,
-and `1` when a file is missing, changed, malformed, or untracked. The checksums detect changes;
-they are not a signed authenticity claim.
+and `1` when a file is missing, changed, malformed, or untracked. Add `--inputs` to also
+re-hash the original local source files. Dataset fingerprints currently support `csv` and
+`tick_csv`; other data-source types are marked unsupported. Input file paths are absolute and
+the verifier reads those paths, so use `--inputs` only with a trusted bundle. The checksums
+detect changes; they are not a signed authenticity claim.
 
 ## Strategy Parameters
 

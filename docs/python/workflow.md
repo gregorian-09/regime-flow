@@ -139,8 +139,10 @@ a single object for config, runs, and parity checks.
 
 To preserve a run for review, use `session.run_experiment(strategy, output_dir)` instead of
 `run_backtest`. It returns the usual results object plus the bundle directory. The bundle stores
-the sanitized backtest config, output tables, report, runtime and Git metadata, and SHA-256
-checksums. Verify it with `regimeflow-experiment verify <directory>`. See the
+the sanitized backtest config, output tables, report, runtime and Git metadata, SHA-256 checksums,
+and fingerprints for configured local CSV inputs. Verify artifacts with
+`regimeflow-experiment verify <directory>` and re-check the original input files with
+`regimeflow-experiment verify <directory> --inputs`. See the
 [Python CLI reference](cli.md#save-and-verify-an-experiment) for the bundle file contract.
 
 ## Workflow 6: Walk-Forward Optimization

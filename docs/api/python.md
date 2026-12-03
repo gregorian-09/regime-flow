@@ -347,9 +347,18 @@ Exports:
 - `write_experiment_bundle(results, config, strategy, output_dir, *, source_config=None)`:
   write a bundle and return its path as a `pathlib.Path`. `config` is a `BacktestConfig`;
   `results` must provide `report_json()`, `report_csv()`, `performance_summary()`,
-  `equity_curve()`, and `trades()`.
-- `verify_experiment_bundle(bundle_dir)`: return an empty list for a valid bundle, or a list
-  of integrity problems.
+  `equity_curve()`, and `trades()`. Optional `data_fingerprints` lets callers pass an input
+  snapshot captured before the backtest; otherwise, local CSV inputs are fingerprinted while
+  writing the bundle.
+- `fingerprint_data_inputs(config)`: capture file hashes for configured local `csv` and
+  `tick_csv` inputs. The high-level session and CLI flows call this before execution.
+- `verify_experiment_bundle(bundle_dir, *, verify_inputs=False)`: return an empty list for a
+  valid bundle, or a list of integrity problems. Set `verify_inputs=True` to hash the local
+  source files at the absolute paths recorded in the manifest.
+
+Non-CSV data sources are marked unsupported in the dataset metadata. Input paths are stored as
+absolute paths, which can reveal local filesystem locations. Input verification reads the paths
+recorded in the bundle, so only enable it for bundles whose manifests you trust.
 
 The module is also available as `rf.experiment`. `regimeflow-backtest --experiment-output`
 uses the same bundle writer, and `regimeflow-experiment verify <directory>` is its CLI verifier.

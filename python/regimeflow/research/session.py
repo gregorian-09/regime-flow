@@ -158,23 +158,27 @@ class ResearchSession:
 
         Configuration fields identified as secret-like are redacted in stored JSON.
         The source YAML is fingerprinted when the session was created from a path.
+        Local CSV inputs are hashed before the run; other data sources are marked
+        unsupported in the manifest. Hashing large input files adds disk I/O.
         """
         if self._backtest_config is None:
             raise ValueError("No backtest config loaded")
+        from ..experiment import fingerprint_data_inputs, write_experiment_bundle
+
+        data_fingerprints = fingerprint_data_inputs(self._backtest_config)
         results = self.run_backtest(strategy)
         strategy_name = (
             strategy
             if isinstance(strategy, str)
             else (f"{strategy.__class__.__module__}:{strategy.__class__.__qualname__}")
         )
-        from ..experiment import write_experiment_bundle
-
         bundle_path = write_experiment_bundle(
             results,
             self._backtest_config,
             strategy_name,
             output_dir,
             source_config=self._config_path,
+            data_fingerprints=data_fingerprints,
         )
         return results, str(bundle_path)
 

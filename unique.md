@@ -102,12 +102,14 @@ candidates with realistic execution assumptions.
 
 This should be RegimeFlow's signature feature. Every run produces a portable artifact bundle:
 
-Initial implementation: Python backtests can now write a checksummed bundle containing a
-sanitized config snapshot, report JSON/CSV, metrics, equity and trade CSVs, and environment and
-Git provenance. Use `ResearchSession.run_experiment(...)` or
+Core ledger status: complete for the supported Python-backtest workflow. A run can be saved as a
+checksummed bundle containing a sanitized config snapshot, report JSON/CSV, metrics, equity and
+trade CSVs, local `csv`/`tick_csv` input fingerprints, and environment and Git provenance. Use
+`ResearchSession.run_experiment(...)` or
 `regimeflow-backtest --experiment-output <directory>`, then run
-`regimeflow-experiment verify <directory>` to check integrity. Walk-forward, data-file
-fingerprints, comparisons, replay, and paper/live artifacts remain future work.
+`regimeflow-experiment verify <directory> --inputs` to check bundle and source-data integrity.
+Non-CSV data-source fingerprints, data-quality evidence, walk-forward runs, comparisons, replay,
+and paper/live artifacts are planned extensions to this core.
 
 ```text
 runs/

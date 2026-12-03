@@ -17,6 +17,11 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     verify = subparsers.add_parser("verify", help="Verify a bundle's artifact checksums")
     verify.add_argument("bundle", help="Path to an experiment bundle directory")
+    verify.add_argument(
+        "--inputs",
+        action="store_true",
+        help="Also check local source files recorded in the manifest",
+    )
     return parser
 
 
@@ -24,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     """Verify a bundle and return 0 when valid or 1 when invalid or unreadable."""
     args = build_parser().parse_args(argv)
     try:
-        problems = verify_experiment_bundle(args.bundle)
+        problems = verify_experiment_bundle(args.bundle, verify_inputs=args.inputs)
         if problems:
             for problem in problems:
                 print(f"ERROR: {problem}", file=sys.stderr)
