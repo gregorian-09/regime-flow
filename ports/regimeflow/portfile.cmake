@@ -12,12 +12,11 @@ else()
     vcpkg_from_github(
         OUT_SOURCE_PATH SOURCE_PATH
         REPO gregorian-09/regime-flow
-        # Release source: v1.0.16
-        # Pin the source commit that contains the 1.0.16 code. The overlay port lives in
-        # this repository, so pinning the preceding source commit avoids a self-referential
-        # archive checksum while preserving immutable source provenance.
-        REF 5d8c5e3a3fe3a085062808084966ce15c014f288
-        SHA512 27c5a96d95ac1037acb68528027cc78667a817775e350debe55c948aea49e20a5dac1bd38002c1219ad17e7bb417ad7ca9a46b51ba33a1c1376e464a2f981388
+        # Release source: v1.0.17
+        # The C++ package is unchanged from v1.0.16; pin its published source archive
+        # to avoid a self-referential checksum from the overlay port in this repository.
+        REF 887ac61c3cfdee9ef75b7d8584fb132830a2ff07
+        SHA512 f86ab26a13280e98b84e97a87cea03c5a0beca7a9150fcf514e1ed6fd8a044d5e88b62706c1379f48cf126ef7029fc9e8f1c6a06a8fa2f2e43cf2304b6977b4a
     )
 endif()
 

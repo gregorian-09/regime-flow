@@ -7,13 +7,16 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.0.17] - 2026-12-03
+
 ### Added
-- Completed local experiment input fingerprints for CSV, tick CSV, and memory-mapped sources,
-  with explicit no-file and unverifiable states for memory and remote/database/plugin sources.
+- Added portable experiment bundles with provenance metadata, artifact checksums, and verification.
+- Added local input fingerprints for CSV, tick CSV, and memory-mapped sources, with explicit
+  no-file and unverifiable states for memory and remote/database/plugin sources.
 
 ### Fixed
 - Redacted known credentials across experiment bundle artifacts, including JSON-escaped and
-  CSV-escaped representations, and documented the expanded fingerprinting and redaction behavior.
+  CSV-escaped representations.
 
 ## [1.0.16] - 2026-09-14
 

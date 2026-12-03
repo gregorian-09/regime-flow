@@ -1,5 +1,5 @@
 Name:           regimeflow
-Version:        1.0.16
+Version:        1.0.17
 Release:        1%{?dist}
 Summary:        Regime-adaptive backtesting framework
 
@@ -48,5 +48,9 @@ DESTDIR=%{buildroot} cmake --install build
 %{_libdir}/cmake/RegimeFlow/
 
 %changelog
+* Thu Dec 03 2026 RegimeFlow Team <team@regimeflow.io> - 1.0.17-1
+- Added portable experiment bundles and local input fingerprinting.
+- Redacted secrets across experiment bundle artifacts.
+
 * Mon Sep 14 2026 RegimeFlow Team <team@regimeflow.io> - 1.0.16-1
 - Initial package scaffold
