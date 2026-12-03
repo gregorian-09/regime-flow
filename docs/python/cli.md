@@ -41,6 +41,7 @@ Equivalent module form:
 | `--output-csv` | Write serialized report CSV |
 | `--output-equity` | Write equity curve CSV |
 | `--output-trades` | Write trades CSV |
+| `--experiment-output` | Write a complete checksummed experiment bundle to a new directory |
 | `--print-summary` | Print performance summary JSON to stdout |
 
 ## Built-In Strategy Example
@@ -67,6 +68,41 @@ The class must:
 
 - be importable from the given module
 - subclass `regimeflow.Strategy`
+
+## Save And Verify An Experiment
+
+Add `--experiment-output` to save the run and its provenance as a bundle. The target
+directory must not already exist:
+
+```bash
+regimeflow-backtest \
+  --config examples/backtest_basic/config.yaml \
+  --strategy moving_average_cross \
+  --experiment-output runs/moving-average-2026-12-03
+```
+
+The directory contains:
+
+- `manifest.json`: schema version, experiment ID, creation time, strategy, RegimeFlow version,
+  Git commit/dirty state, runtime environment, source config SHA-256, and artifact checksums
+- `resolved-config.json`: the backtest configuration snapshot
+- `report.json`, `report.csv`, and `metrics.json`
+- `equity.csv` and `trades.csv`
+- `integrity.sha256`: checksums for the manifest and generated artifacts
+
+Secret-like config keys (such as passwords, tokens, API keys, and credentials) have their
+values replaced with `[REDACTED]` in the config snapshot and JSON report. The original config
+is represented by its SHA-256 fingerprint and is not copied into the bundle.
+
+Verify the bundle after copying or archiving it:
+
+```bash
+regimeflow-experiment verify runs/moving-average-2026-12-03
+```
+
+Verification exits with `0` when the manifest and artifacts match their recorded checksums,
+and `1` when a file is missing, changed, malformed, or untracked. The checksums detect changes;
+they are not a signed authenticity claim.
 
 ## Strategy Parameters
 

@@ -332,6 +332,28 @@ Exports:
 `ResearchSession` is the notebook-friendly orchestration surface. Use it when you
 want one object to own config loading, backtest runs, and parity checks.
 
+`ResearchSession.run_experiment(strategy, output_dir)` runs a backtest and writes a portable
+experiment bundle. It returns `(results, bundle_path)`, where `results` is a
+`BacktestResults` object and `bundle_path` is the created directory path as a string. The
+directory must not already exist. The bundle includes a sanitized config snapshot, reports,
+metrics, equity and trade CSVs, runtime/Git provenance, and checksums. See
+[Python CLI: Save And Verify An Experiment](../python/cli.md#save-and-verify-an-experiment)
+for the exact bundle contents and verifier behavior.
+
+### `regimeflow.experiment`
+
+Exports:
+
+- `write_experiment_bundle(results, config, strategy, output_dir, *, source_config=None)`:
+  write a bundle and return its path as a `pathlib.Path`. `config` is a `BacktestConfig`;
+  `results` must provide `report_json()`, `report_csv()`, `performance_summary()`,
+  `equity_curve()`, and `trades()`.
+- `verify_experiment_bundle(bundle_dir)`: return an empty list for a valid bundle, or a list
+  of integrity problems.
+
+The module is also available as `rf.experiment`. `regimeflow-backtest --experiment-output`
+uses the same bundle writer, and `regimeflow-experiment verify <directory>` is its CLI verifier.
+
 ### `regimeflow.visualization`
 
 Exports:

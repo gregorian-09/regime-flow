@@ -76,6 +76,7 @@ Issues = "https://github.com/gregorian-09/regime-flow/issues"
 
 [project.scripts]
 regimeflow-backtest = "regimeflow.cli:main"
+regimeflow-experiment = "regimeflow.experiment_cli:main"
 
 [tool.scikit-build]
 cmake.args = [

@@ -153,7 +153,25 @@ parity = session.parity_check(
 Use this when a notebook or research tool wants one object to own config, runs,
 and parity checks.
 
-### Use Case 8: Run Walk-Forward Analysis
+### Use Case 8: Save And Verify An Experiment
+
+```python
+session = rf.research.ResearchSession(
+    config_path="examples/backtest_basic/config.yaml"
+)
+results, bundle = session.run_experiment(
+    "moving_average_cross",
+    output_dir="runs/moving-average-2026-12-03",
+)
+print(bundle)
+```
+
+The bundle contains a sanitized config snapshot, report JSON/CSV, metrics, equity and
+trade CSVs, provenance metadata, and SHA-256 checksums. Verify it with
+`regimeflow-experiment verify runs/moving-average-2026-12-03`. The output directory
+must not already exist. Secret-like config fields are replaced with `[REDACTED]`.
+
+### Use Case 9: Run Walk-Forward Analysis
 
 Use the exported walk-forward types when you need parameter search and rolling
 out-of-sample validation:

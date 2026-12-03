@@ -62,6 +62,15 @@ def run_backtest(args: argparse.Namespace) -> int:
         _write_dataframe(args.output_equity, results.equity_curve())
     if args.output_trades:
         _write_dataframe(args.output_trades, results.trades())
+    if args.experiment_output:
+        bundle_path = rf.experiment.write_experiment_bundle(
+            results,
+            cfg,
+            args.strategy,
+            args.experiment_output,
+            source_config=args.config,
+        )
+        print(f"Experiment bundle written to {bundle_path}")
 
     if args.print_summary:
         summary = rf.analysis.performance_summary(results)
@@ -87,6 +96,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output-csv", help="Write report CSV to path")
     parser.add_argument("--output-equity", help="Write equity curve CSV to path")
     parser.add_argument("--output-trades", help="Write trades CSV to path")
+    parser.add_argument(
+        "--experiment-output",
+        help="Write a checksummed experiment bundle to this new directory",
+    )
     parser.add_argument(
         "--print-summary",
         action="store_true",

@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-_DLL_DIR_HANDLES = []
+_DLL_DIR_HANDLES: list[object] = []
 
 
 def _add_dll_dir(path: Path) -> None:
@@ -96,7 +96,10 @@ def _import_core():
     module_path = _find_core_binary()
     for module_name in (f"{__package__}._core", "_core"):
         existing = sys.modules.get(module_name)
-        if existing is not None and Path(getattr(existing, "__file__", "")).resolve() == module_path.resolve():
+        if (
+            existing is not None
+            and Path(getattr(existing, "__file__", "")).resolve() == module_path.resolve()
+        ):
             return existing
 
     spec = importlib.util.spec_from_file_location(f"{__package__}._core", module_path)

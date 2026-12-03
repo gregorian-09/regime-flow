@@ -8,9 +8,9 @@ Quick example:
 """
 
 import importlib
+import importlib.util
 import os
 import sys
-import importlib.util
 
 _LOCAL_PACKAGE_DIR = os.path.dirname(__file__)
 if "__path__" in globals():
@@ -30,19 +30,19 @@ _core = importlib.util.module_from_spec(_core_spec)
 sys.modules[_CORE_MODULE_NAME] = _core
 _core_spec.loader.exec_module(_core)
 
-from ._bootstrap import (
+from ._bootstrap import (  # noqa: E402
     Config,
-    load_config,
-    Timestamp,
+    Fill,
     Order,
     OrderSide,
-    OrderType,
     OrderStatus,
-    TimeInForce,
-    Fill,
-    RegimeType,
+    OrderType,
     RegimeState,
     RegimeTransition,
+    RegimeType,
+    TimeInForce,
+    Timestamp,
+    load_config,
     register_strategy,
 )
 
@@ -51,6 +51,7 @@ data = _core.data
 strategy = _core.strategy
 core_strategy = _core.strategy
 walkforward = _core.walkforward
+
 
 def __getattr__(name):
     if name == "visualization":
@@ -65,7 +66,10 @@ def __getattr__(name):
         return importlib.import_module(f"{__name__}.config")
     if name == "research":
         return importlib.import_module(f"{__name__}.research")
+    if name == "experiment":
+        return importlib.import_module(f"{__name__}.experiment")
     raise AttributeError(name)
+
 
 BacktestEngine = engine.BacktestEngine
 BacktestConfig = engine.BacktestConfig
@@ -127,6 +131,7 @@ __all__ = [
     "analysis",
     "config",
     "research",
+    "experiment",
     "metrics",
 ]
 
