@@ -1,3 +1,5 @@
+%global debug_package %{nil}
+
 Name:           regimeflow
 Version:        1.0.17
 Release:        1%{?dist}
@@ -43,7 +45,6 @@ DESTDIR=%{buildroot} cmake --install build
 %files
 %license LICENSE
 %{_libdir}/libregimeflow*.a
-%dir %{_includedir}/regimeflow
 %{_includedir}/regimeflow/
 %{_libdir}/cmake/RegimeFlow/
 
